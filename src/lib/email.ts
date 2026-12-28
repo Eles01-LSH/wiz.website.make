@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { CONTACT_INFO, CONTACT_ATTACHMENTS_BUCKET } from "@/data/contact";
+import { CONTACT_INFO, CONTACT_ATTACHMENTS_BUCKET, CONTACT_RETENTION_YEARS } from "@/data/contact";
 
 const NAVER_MAIL_USER = process.env.NAVER_MAIL_USER;
 const NAVER_MAIL_PASSWORD = process.env.NAVER_MAIL_PASSWORD;
@@ -120,7 +120,7 @@ export async function sendContactEmail(payload: ContactPayload) {
     .join("");
 
   // 이 함수는 동의가 확인된 요청에서만 호출된다(api/contact/route.ts).
-  const consentHtml = `<p style="margin-top:20px;font-size:12px;color:#6b7280;">개인정보 수집·이용 동의함 (보유 기간: 문의 처리 후 1년)</p>`;
+  const consentHtml = `<p style="margin-top:20px;font-size:12px;color:#6b7280;">개인정보 수집·이용 동의함 (보유 기간: 문의 처리 후 ${CONTACT_RETENTION_YEARS}년)</p>`;
 
   const attachmentLinks = await createAttachmentLinks(payload.attachments ?? []);
   const attachmentsHtml = attachmentLinks.length

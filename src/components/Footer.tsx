@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CONTACT_INFO } from "@/data/contact";
 
 export default function Footer() {
@@ -15,9 +16,14 @@ export default function Footer() {
           {address.value} · T. {tel.value} · E. {email.value}
         </div>
 
-        <p className="text-xs text-muted">
-          © {new Date().getFullYear()} WIZ CNI. All rights reserved.
-        </p>
+        <div className="flex flex-col gap-1 text-xs text-muted md:items-end">
+          <Link href="/privacy" className="w-fit font-bold text-ink transition-colors hover:text-accent">
+            개인정보처리방침
+          </Link>
+          <p>
+            © {new Date().getFullYear()} WIZ CNI. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );

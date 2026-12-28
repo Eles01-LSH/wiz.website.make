@@ -19,11 +19,14 @@ export const OFFICE_COORDINATES: { lat: number; lng: number } | undefined = {
   lng: 126.863060,
 };
 
-// 문의 폼 개인정보 안내. 보유 기간을 바꾸면 실제 메일·첨부파일 파기 주기도 함께 맞춰야 한다.
+// 문의 정보 보유 기간(년). 안내 문구와 개인정보처리방침이 이 값을 쓴다.
+// 문의 메일과 첨부파일은 자동으로 지워지지 않으므로 담당자가 직접 파기해야 한다.
+export const CONTACT_RETENTION_YEARS = 1;
+
 export const CONTACT_PRIVACY_ITEMS = [
   { label: "수집 항목", value: "이름, 연락처, 이메일, 회사/기관명, 문의·예약 내용, 첨부파일(첨부 시)" },
   { label: "이용 목적", value: "문의 답변, 상담 및 스튜디오 예약 안내" },
-  { label: "보유 기간", value: "문의 처리 후 1년간 보관한 뒤 파기" },
+  { label: "보유 기간", value: `문의 처리 후 ${CONTACT_RETENTION_YEARS}년간 보관한 뒤 파기` },
 ];
 
 export const PROJECT_TYPES = [
