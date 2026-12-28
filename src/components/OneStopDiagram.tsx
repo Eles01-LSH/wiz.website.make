@@ -47,16 +47,9 @@ const STEPS: Step[] = [
   },
 ];
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 export default function OneStopDiagram() {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(prefersReducedMotion);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;

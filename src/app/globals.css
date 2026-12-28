@@ -97,3 +97,182 @@ body {
     animation: none;
   }
 }
+
+/* Voucher page */
+@keyframes voucher-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.voucher-rise {
+  animation: voucher-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes voucher-poster {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.voucher-poster {
+  animation: voucher-poster 1s ease 6s forwards;
+}
+
+/* 첫 화면의 서비스명 3개가 위로 넘어간다. 마지막은 첫 단어의 복제라 끊김 없이 이어진다. */
+@keyframes voucher-words {
+  0%,
+  27% {
+    transform: translateY(0);
+  }
+  33%,
+  60% {
+    transform: translateY(-25%);
+  }
+  66%,
+  94% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(-75%);
+  }
+}
+
+.voucher-words {
+  display: inline-block;
+  height: 1.5em;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.voucher-words-track {
+  display: flex;
+  flex-direction: column;
+  animation: voucher-words 9s ease-in-out infinite;
+}
+
+.voucher-words-track > span {
+  height: 1.5em;
+  white-space: nowrap;
+}
+
+/* 서비스 카드: 마우스를 올리면 실제 작업 장면이 나타난다. 터치 기기에서는 처음부터 보인다. */
+.voucher-card {
+  --card-accent: var(--accent);
+  --card-title: var(--ink);
+  --card-body: var(--muted);
+  --card-line: rgb(0 0 0 / 0.1);
+}
+
+.voucher-card :is(span, h3, p, svg) {
+  transition:
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.voucher-card-scene {
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s ease;
+}
+
+.voucher-card-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(8 12 20 / 0.8), rgb(8 12 20 / 0.62));
+}
+
+@media (hover: hover) {
+  .voucher-card:hover {
+    --card-accent: #a9c1ff;
+    --card-title: #fff;
+    --card-body: rgb(255 255 255 / 0.88);
+    --card-line: rgb(255 255 255 / 0.3);
+  }
+
+  .voucher-card:hover .voucher-card-scene {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .voucher-card {
+    --card-accent: #a9c1ff;
+    --card-title: #fff;
+    --card-body: rgb(255 255 255 / 0.88);
+    --card-line: rgb(255 255 255 / 0.3);
+  }
+
+  .voucher-card-scene {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 진행 절차: 화면에 들어오면 선이 이어지며 단계가 차례로 켜진다. */
+.voucher-step-dot {
+  z-index: 1;
+  background: var(--paper);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  transition:
+    background-color 0.4s ease var(--step-delay, 0ms),
+    border-color 0.4s ease var(--step-delay, 0ms),
+    color 0.4s ease var(--step-delay, 0ms);
+}
+
+.is-active .voucher-step-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.voucher-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 36px;
+  bottom: -40px;
+  width: 1px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s ease calc(var(--step-delay, 0ms) + 120ms);
+}
+
+.is-active .voucher-step:not(:last-child)::after {
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .voucher-step:not(:last-child)::after {
+    left: 36px;
+    right: -24px;
+    top: 18px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voucher-rise,
+  .voucher-poster,
+  .voucher-words-track {
+    animation: none;
+  }
+
+  .voucher-card-scene,
+  .voucher-step-dot,
+  .voucher-step::after {
+    transition: none !important;
+  }
+}

@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import VoucherHero from "@/components/voucher/VoucherHero";
 import OfficialServices from "@/components/voucher/OfficialServices";
-import AboutExportVoucher from "@/components/voucher/AboutExportVoucher";
+import VoucherCases from "@/components/voucher/VoucherCases";
 import WhyWizVoucher from "@/components/voucher/WhyWizVoucher";
 import VoucherProcess from "@/components/voucher/VoucherProcess";
 import ServiceRating from "@/components/voucher/ServiceRating";
@@ -23,11 +23,11 @@ export default function VoucherPage() {
       <Header />
       <main>
         <VoucherHero />
+        <VoucherCases />
         <OfficialServices />
-        <AboutExportVoucher />
+        <ServiceRating />
         <WhyWizVoucher />
         <VoucherProcess />
-        <ServiceRating />
         <VoucherCTA />
       </main>
       <Footer />

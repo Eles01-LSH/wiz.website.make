@@ -1,38 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Reveal from "@/components/Reveal";
+import { useCountUp } from "@/hooks/useCountUp";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 import { VOUCHER_RATING_CARDS, VOUCHER_RATING_METRICS } from "@/data/voucher";
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
-function useCountUp(target: number, start: boolean, duration = 1200) {
-  const [value, setValue] = useState(() => (prefersReducedMotion() ? target : 0));
-
-  useEffect(() => {
-    if (!start || prefersReducedMotion()) return;
-
-    let raf = 0;
-    const startTime = performance.now();
-
-    function tick(now: number) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(target * eased);
-      if (progress < 1) raf = requestAnimationFrame(tick);
-    }
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [start, target, duration]);
-
-  return value;
-}
+const RING_RADIUS = 58;
+const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
 function RatingCard({
   card,
@@ -43,19 +17,33 @@ function RatingCard({
   visible: boolean;
   delay: number;
 }) {
-  const value = useCountUp(card.value, visible);
+  const value = useCountUp(card.value, visible, 1200);
 
   return (
     <Reveal
       delay={delay}
       className="flex flex-col items-center gap-3 rounded-2xl border border-line px-6 py-8"
     >
-      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 text-accent">
-        <card.icon className="h-7 w-7" />
-      </span>
-      <span className="text-3xl font-black text-accent sm:text-4xl">
-        {value.toFixed(1)} / 10
-      </span>
+      <div className="relative h-36 w-36">
+        <svg aria-hidden viewBox="0 0 132 132" className="h-full w-full -rotate-90">
+          <circle cx="66" cy="66" r={RING_RADIUS} fill="none" strokeWidth="7" className="stroke-line" />
+          <circle
+            cx="66"
+            cy="66"
+            r={RING_RADIUS}
+            fill="none"
+            strokeWidth="7"
+            strokeLinecap="round"
+            strokeDasharray={RING_LENGTH}
+            strokeDashoffset={RING_LENGTH * (1 - value / 10)}
+            className="stroke-accent"
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-4xl font-black tabular-nums text-accent">{value.toFixed(1)}</span>
+          <span className="text-xs font-semibold text-muted">/ 10</span>
+        </div>
+      </div>
       <span className="text-base font-bold text-ink">{card.labelKo}</span>
       <span className="text-xs font-semibold tracking-wide text-muted">{card.labelEn}</span>
     </Reveal>
@@ -80,25 +68,7 @@ function RatingMetric({
 }
 
 export default function ServiceRating() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(prefersReducedMotion);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || visible) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [visible]);
+  const { ref, inView: visible } = useInViewOnce<HTMLElement>(0.3);
 
   return (
     <section ref={ref} className="border-b border-line px-6 py-16 md:px-10 md:py-20">
@@ -112,7 +82,7 @@ export default function ServiceRating() {
         </Reveal>
 
         <Reveal delay={80}>
-          <h2 className="mt-4 text-2xl font-black leading-tight text-ink sm:text-3xl">
+          <h2 className="mt-4 break-keep text-2xl font-black leading-tight text-ink sm:text-3xl">
             검증된 만족도, 믿을 수 있는 파트너 WIZ CNI
           </h2>
         </Reveal>

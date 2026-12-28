@@ -1,37 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useCountUp } from "@/hooks/useCountUp";
 import { EXPERIENCE_STATS, type ExperienceStat } from "@/data/stats";
-
-function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
-function useCountUp(target: number, start: boolean, duration = 1000) {
-  const [value, setValue] = useState(() => (prefersReducedMotion() ? target : 0));
-
-  useEffect(() => {
-    if (!start || prefersReducedMotion()) return;
-
-    let raf = 0;
-    const startTime = performance.now();
-
-    function tick(now: number) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(target * eased));
-      if (progress < 1) raf = requestAnimationFrame(tick);
-    }
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [start, target, duration]);
-
-  return value;
-}
 
 function StatItem({ stat, visible, delay }: { stat: ExperienceStat; visible: boolean; delay: number }) {
   const value = useCountUp(stat.value, visible);
@@ -47,7 +18,7 @@ function StatItem({ stat, visible, delay }: { stat: ExperienceStat; visible: boo
     >
       <p className="flex flex-col items-center leading-none">
         <span className="text-5xl font-black text-accent sm:text-6xl md:text-7xl">
-          {value}
+          {Math.round(value)}
           {stat.suffix}
         </span>
         <span className="mt-2 text-xl font-black text-ink sm:text-2xl md:text-3xl">{stat.label}</span>
@@ -59,7 +30,7 @@ function StatItem({ stat, visible, delay }: { stat: ExperienceStat; visible: boo
 
 export default function ExperienceStats() {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(prefersReducedMotion);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;

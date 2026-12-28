@@ -21,6 +21,8 @@ export type VoucherService = {
   icon: Icon;
   desc: string;
   keywords: string[];
+  /** 카드에 나타나는 장면. 사람 얼굴이나 자막이 없는 정사각형 이미지를 쓴다. */
+  scene: string;
 };
 
 export const VOUCHER_SERVICES: VoucherService[] = [
@@ -31,6 +33,7 @@ export const VOUCHER_SERVICES: VoucherService[] = [
     icon: ClapperboardIcon,
     desc: "기업과 제품, 기술의 경쟁력을 해외 고객과 바이어에게 효과적으로 전달하는 홍보영상을 제작합니다.",
     keywords: ["기업홍보", "제품소개", "기술영상", "인터뷰", "브랜드 콘텐츠"],
+    scene: "/voucher/scene-film.jpg",
   },
   {
     index: "02",
@@ -39,6 +42,7 @@ export const VOUCHER_SERVICES: VoucherService[] = [
     icon: SmartphoneIcon,
     desc: "플랫폼과 타깃에 맞는 콘텐츠 기획을 통해 짧은 시간 안에 기업과 제품의 메시지를 전달하는 디지털 콘텐츠를 제작합니다.",
     keywords: ["YouTube", "Short-form", "Reels", "Social Contents"],
+    scene: "/voucher/scene-sns.jpg",
   },
   {
     index: "03",
@@ -47,6 +51,7 @@ export const VOUCHER_SERVICES: VoucherService[] = [
     icon: MegaphoneIcon,
     desc: "브랜드와 제품의 핵심 메시지를 강한 콘셉트와 비주얼로 전달하는 방송·온라인 광고 콘텐츠를 제작합니다.",
     keywords: ["Commercial", "Online AD", "Campaign", "Viral"],
+    scene: "/voucher/scene-cf.jpg",
   },
 ];
 
@@ -84,11 +89,19 @@ export const VOUCHER_WHY: VoucherReason[] = [
   },
 ];
 
-export const VOUCHER_INTRO_STEPS = [
-  "서비스 선택",
-  "WIZ CNI 상담",
-  "프로젝트 진행",
-  "콘텐츠 제작 · 납품",
+/** 첫 화면에서 소리 없이 반복 재생하는 영상 (가야고분군 ENG 30초). */
+export const VOUCHER_HERO_VIDEO_ID = "Q5eDVu0cddA";
+
+/** 해외용 제작 사례. 첫 번째가 크게 표시되며, 영상 정보는 data/projects.ts에서 가져온다. */
+export const VOUCHER_CASES: { youtubeId: string; title: string; version: string; desc?: string }[] = [
+  {
+    youtubeId: "xLP_STyedW4",
+    title: "일쌍산업 기업·기술 홍보영상",
+    version: "인도네시아 버전",
+    desc: "농업기계의 구조와 작동 원리를 3D 그래픽과 현지어로 풀어, 해외 바이어가 제품의 장점을 바로 이해할 수 있도록 만들었습니다.",
+  },
+  { youtubeId: "Q5eDVu0cddA", title: "가야고분군 글로벌 홍보영상", version: "영어 버전 · 30초" },
+  { youtubeId: "2fw9yMtyoZI", title: "가야고분군 홍보영상", version: "한국어 버전" },
 ];
 
 export type VoucherProcessStep = {
