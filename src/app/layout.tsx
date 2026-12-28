@@ -20,7 +20,7 @@ const DESCRIPTION =
   "WIZ CNI는 기획, 연출, 촬영, 후반 제작, 모션 그래픽, 라이브 프로덕션과 미디어 기술을 하나로 연결해 브랜드와 사람에게 새로운 시각적 경험을 만듭니다.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://home-seven-rust.vercel.app"),
+  metadataBase: new URL("https://wizcni.com"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {

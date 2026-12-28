@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: "/admin/registrations", label: "참가자 관리" },
   { href: "/admin/messages", label: "문자 발송" },
   { href: "/admin/survey", label: "설문 결과" },
+  { href: "/admin/opening", label: "초청장 관리" },
 ];
 
 export default async function AdminDashboardLayout({

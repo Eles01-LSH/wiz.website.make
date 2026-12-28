@@ -20,6 +20,7 @@ import {
 } from "@/data/contact";
 
 const ADDRESS = CONTACT_INFO.find((info) => info.label === "ADDRESS")?.value ?? "";
+const EMAIL = CONTACT_INFO.find((info) => info.label === "EMAIL")?.value ?? "";
 const MAX_ATTACHMENT_BYTES = MAX_ATTACHMENT_SIZE_MB * 1024 * 1024;
 const MAX_TOTAL_ATTACHMENT_BYTES = MAX_TOTAL_ATTACHMENT_SIZE_MB * 1024 * 1024;
 
@@ -72,6 +73,7 @@ export default function ContactPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState<string | null>(null);
+  const [attachmentsFailed, setAttachmentsFailed] = useState(false);
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -133,10 +135,16 @@ export default function ContactPage() {
 
     try {
       let attachments: { filename: string; path: string }[] = [];
+      let message = form.get("message");
+      let uploadFailed = false;
       if (files.length > 0) {
         setUploadingFiles(true);
         try {
           attachments = await Promise.all(files.map(uploadFile));
+        } catch {
+          // 파일 저장소 장애로 문의 자체를 잃지 않도록, 첨부 없이 보내고 실패 사실을 본문에 남긴다.
+          uploadFailed = true;
+          message = `${message ?? ""}\n\n[첨부파일 업로드 실패] ${files.map((f) => f.name).join(", ")}`;
         } finally {
           setUploadingFiles(false);
         }
@@ -157,12 +165,13 @@ export default function ContactPage() {
           desiredDate: form.get("desiredDate"),
           desiredTime: form.get("desiredTime"),
           purpose: form.get("purpose"),
-          message: form.get("message"),
+          message,
           attachments,
         }),
       });
 
       if (!res.ok) throw new Error();
+      setAttachmentsFailed(uploadFailed);
       setSubmitted(true);
     } catch {
       setSubmitError("문의 전송에 실패했습니다. 잠시 후 다시 시도해주시거나 전화로 연락해주세요.");
@@ -215,6 +224,11 @@ export default function ContactPage() {
                   <p className="mt-3 text-sm text-muted">
                     문의가 접수되었습니다. 영업일 기준 1~2일 이내에 담당자가 연락드리겠습니다.
                   </p>
+                  {attachmentsFailed && (
+                    <p className="mt-3 px-6 text-sm font-medium text-red-500">
+                      첨부파일은 전송되지 않았습니다. 파일은 {EMAIL}로 보내주세요.
+                    </p>
+                  )}
                 </div>
               ) : (
                 <>

@@ -11,12 +11,12 @@ export const NAVER_PLACE_URL = `https://map.naver.com/p/search/${encodeURICompon
   CONTACT_INFO.find((i) => i.label === "ADDRESS")!.value
 )}`;
 
-// 새 사무실 좌표(35° 12' 5.60" N, 126° 51' 48.50" E를 10진수로 변환).
+// 새 사무실 좌표(네이버 지도에서 담당자가 직접 지정한 건물 위치).
 // Geocoding API가 이 주소를 관공서 좌표로 잘못 변환하는 문제가 있어 고정값을 사용한다
 // (이유는 NaverMap.tsx의 coordinates 설명 참고).
 export const OFFICE_COORDINATES: { lat: number; lng: number } | undefined = {
-  lat: 35.201556,
-  lng: 126.863472,
+  lat: 35.200998,
+  lng: 126.863060,
 };
 
 export const PROJECT_TYPES = [
