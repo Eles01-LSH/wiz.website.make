@@ -119,6 +119,9 @@ export async function sendContactEmail(payload: ContactPayload) {
     )
     .join("");
 
+  // 이 함수는 동의가 확인된 요청에서만 호출된다(api/contact/route.ts).
+  const consentHtml = `<p style="margin-top:20px;font-size:12px;color:#6b7280;">개인정보 수집·이용 동의함 (보유 기간: 문의 처리 후 1년)</p>`;
+
   const attachmentLinks = await createAttachmentLinks(payload.attachments ?? []);
   const attachmentsHtml = attachmentLinks.length
     ? `
@@ -149,6 +152,7 @@ export async function sendContactEmail(payload: ContactPayload) {
         <table style="border-collapse:collapse;">${rowsHtml}</table>
         ${messageHtml}
         ${attachmentsHtml}
+        ${consentHtml}
       </body>
     </html>
   `;

@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/Eyebrow";
 import StudioPlaceholder from "@/components/StudioPlaceholder";
 import StudioGallery from "@/components/studio/StudioGallery";
+import { pageMetadata } from "@/lib/seo";
 import { CONTACT_INFO } from "@/data/contact";
 import {
   STUDIO_HERO,
@@ -28,8 +29,7 @@ const DESCRIPTION =
   "위즈씨엔아이 호리존 스튜디오. 광주 촬영 스튜디오에서 광고, 인터뷰, 브랜드 영상, 디지털 콘텐츠까지 — 경계 없는 영상 촬영 공간을 대관하고, 전문 촬영 제작 서비스와 함께 이용할 수 있습니다.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/studio" }),
   keywords: [
     "위즈씨엔아이 호리존 스튜디오",
     "호리존 스튜디오",
@@ -38,16 +38,6 @@ export const metadata: Metadata = {
     "영상 촬영 스튜디오",
     "스튜디오 대관",
   ],
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "/studio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
 };
 
 const INQUIRY_HREF = "/contact?category=studio";
@@ -97,7 +87,12 @@ export default function StudioPage() {
 
           <div className="mx-auto mt-14 max-w-5xl">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-md">
-              <StudioPlaceholder src={STUDIO_HERO.image} alt="호리존 스튜디오 전경" />
+              <StudioPlaceholder
+                src={STUDIO_HERO.image}
+                alt="호리존 스튜디오 전경"
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                priority
+              />
             </div>
           </div>
         </section>

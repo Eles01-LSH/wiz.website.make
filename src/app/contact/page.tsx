@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import NaverMap from "@/components/NaverMap";
+import PrivacyConsent from "@/components/PrivacyConsent";
 import { PaperclipIcon, XIcon } from "@/components/icons";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -167,6 +168,7 @@ export default function ContactPage() {
           purpose: form.get("purpose"),
           message,
           attachments,
+          consent: form.get("consent") === "on",
         }),
       });
 
@@ -437,6 +439,8 @@ export default function ContactPage() {
                       </div>
                     </>
                   )}
+
+                  <PrivacyConsent />
 
                   <div className="flex flex-col items-end gap-2">
                     {submitError && (

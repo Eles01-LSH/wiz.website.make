@@ -8,6 +8,8 @@ type LatLng = { toString: () => string };
 
 declare global {
   interface Window {
+    /** 네이버 지도 API가 인증 실패 시 호출하는 전역 콜백. */
+    navermap_authFailure?: () => void;
     naver?: {
       maps: {
         Map: new (el: HTMLElement, options: Record<string, unknown>) => {
@@ -156,6 +158,14 @@ export default function NaverMap({
       placeMarker(naver, map, initialCenter);
     }
   }
+
+  // 도메인 미등록 등으로 인증이 거부되면 오류 타일 대신 지도 링크 화면을 보여준다.
+  useEffect(() => {
+    window.navermap_authFailure = () => setFailed(true);
+    return () => {
+      delete window.navermap_authFailure;
+    };
+  }, []);
 
   // next/script는 src 기준으로 중복 삽입을 막기 때문에, 클라이언트 사이드 이동으로
   // 이 페이지에 다시 들어왔을 때(스크립트가 이전 방문에서 이미 로드된 상태)는

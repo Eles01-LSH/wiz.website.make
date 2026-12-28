@@ -13,6 +13,15 @@ import {
   ABOUT_LIVE_TRACK_RECORD,
 } from "@/data/about";
 
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "회사 소개 | WIZ CNI",
+  description:
+    "위즈씨엔아이는 2002년부터 영상의 기획, 연출, 촬영, 편집, CG·모션그래픽과 라이브 프로덕션까지 콘텐츠 제작의 전 과정을 직접 수행해 왔습니다.",
+  path: "/about",
+});
+
 export default function AboutPage() {
   return (
     <>
@@ -20,7 +29,7 @@ export default function AboutPage() {
       <main>
         <PageHero
           label="ABOUT"
-          title="스튜디오 소개"
+          title="회사 소개"
           description="영상의 기획부터 제작, 라이브, 디지털 미디어 기술까지. 콘텐츠가 경험이 되는 순간을 만듭니다."
         />
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import StudioPlaceholder from "@/components/StudioPlaceholder";
 import { XIcon } from "@/components/icons";
 import type { StudioGalleryImage } from "@/data/studio";
@@ -8,6 +9,8 @@ import type { StudioGalleryImage } from "@/data/studio";
 export default function StudioGallery({ images }: { images: StudioGalleryImage[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const active = activeIndex !== null ? images[activeIndex] : null;
+  // 사진이 적을 때는 빈 칸 없이 크게 보여준다.
+  const isSmallSet = images.length <= 2;
 
   useEffect(() => {
     if (!active) return;
@@ -26,13 +29,19 @@ export default function StudioGallery({ images }: { images: StudioGalleryImage[]
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <div
+        className={`grid gap-4 ${
+          isSmallSet ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+        }`}
+      >
         {images.map((img, i) => (
           <button
             key={img.alt}
             type="button"
             onClick={() => setActiveIndex(i)}
-            className="group relative aspect-[4/3] w-full overflow-hidden rounded-md bg-mist text-left"
+            className={`group relative w-full overflow-hidden rounded-md bg-mist text-left ${
+              isSmallSet ? "aspect-[16/9]" : "aspect-[4/3]"
+            }`}
           >
             <StudioPlaceholder
               src={img.src}
@@ -43,7 +52,8 @@ export default function StudioGallery({ images }: { images: StudioGalleryImage[]
         ))}
       </div>
 
-      {active && (
+      {/* 부모(Reveal)의 transform 안에서는 fixed가 화면 전체를 덮지 못해 body에 직접 그린다. */}
+      {active && createPortal(
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 px-4 py-8"
           onClick={() => setActiveIndex(null)}
@@ -58,12 +68,18 @@ export default function StudioGallery({ images }: { images: StudioGalleryImage[]
           </button>
 
           <div
-            className="relative aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-md bg-mist"
+            className="relative h-[80vh] w-full max-w-6xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <StudioPlaceholder src={active.src} alt={active.alt} />
+            <StudioPlaceholder
+              src={active.src}
+              alt={active.alt}
+              className="object-contain!"
+              sizes="(max-width: 1152px) 100vw, 1152px"
+            />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

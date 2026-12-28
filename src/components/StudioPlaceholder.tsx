@@ -7,6 +7,10 @@ type StudioPlaceholderProps = {
   className?: string;
   /** 플레이스홀더 상태일 때 아이콘 아래 표시할 안내 문구. */
   label?: string;
+  /** 화면에 표시되는 폭 — 크게 쓰는 곳에서는 지정해야 사진이 흐려지지 않는다. */
+  sizes?: string;
+  /** 첫 화면에 바로 보이는 사진이면 true. */
+  priority?: boolean;
 };
 
 /**
@@ -18,6 +22,8 @@ export default function StudioPlaceholder({
   alt,
   className = "",
   label = "STUDIO PHOTO COMING SOON",
+  sizes = "(max-width: 768px) 100vw, 50vw",
+  priority = false,
 }: StudioPlaceholderProps) {
   if (src) {
     return (
@@ -25,7 +31,8 @@ export default function StudioPlaceholder({
         src={src}
         alt={alt}
         fill
-        sizes="(max-width: 768px) 100vw, 50vw"
+        sizes={sizes}
+        priority={priority}
         className={`object-cover ${className}`}
       />
     );

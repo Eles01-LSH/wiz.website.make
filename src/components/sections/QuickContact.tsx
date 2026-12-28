@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import SectionLabel from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
+import PrivacyConsent from "@/components/PrivacyConsent";
 import { CONTACT_INFO, NAVER_PLACE_URL, PROJECT_TYPES } from "@/data/contact";
 
 export default function QuickContact() {
@@ -28,6 +29,7 @@ export default function QuickContact() {
           email: form.get("email"),
           projectType: form.get("projectType"),
           message: form.get("message"),
+          consent: form.get("consent") === "on",
         }),
       });
 
@@ -143,6 +145,8 @@ export default function QuickContact() {
                   placeholder="간단한 문의내용"
                   className="rounded-md border border-line bg-transparent px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-accent"
                 />
+
+                <PrivacyConsent />
 
                 {submitError && (
                   <p className="self-end text-xs font-medium text-red-500">{submitError}</p>

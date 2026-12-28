@@ -15,8 +15,7 @@ export const STUDIO_HERO = {
     "광고, 인터뷰, 브랜드 영상부터 다양한 디지털 콘텐츠까지.",
     "창의적인 아이디어를 영상으로 완성하는 전문 촬영 공간입니다.",
   ],
-  // 실제 스튜디오 전경 사진이 준비되면 이 경로를 채워주세요 (예: "/studio/hero.jpg").
-  image: null as string | null,
+  image: "/studio/horizon-2.jpg" as string | null,
 };
 
 export type StudioFeature = { icon: Icon; title: string; desc: string };
@@ -53,11 +52,8 @@ export type StudioGalleryImage = { src: string | null; alt: string };
  * 실제 사진 경로를 넣으면 자동으로 실사진으로 바뀐다.
  */
 export const STUDIO_GALLERY: StudioGalleryImage[] = [
-  { src: null, alt: "호리존 스튜디오 전체 전경" },
-  { src: null, alt: "호리존 정면" },
-  { src: null, alt: "측면 및 공간 구조" },
-  { src: null, alt: "조명 및 촬영 장비" },
-  { src: null, alt: "실제 촬영 현장" },
+  { src: "/studio/horizon-1.jpg", alt: "호리존 정면" },
+  { src: "/studio/horizon-2.jpg", alt: "조명 장비를 설치한 호리존 스튜디오" },
 ];
 
 

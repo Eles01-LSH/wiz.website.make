@@ -15,6 +15,7 @@ type ContactRequestBody = {
   purpose?: unknown;
   message?: unknown;
   attachments?: unknown;
+  consent?: unknown;
 };
 
 function asString(value: unknown) {
@@ -43,6 +44,9 @@ export async function POST(request: Request) {
   const message = asString(body.message);
   const desiredDate = asString(body.desiredDate);
 
+  if (body.consent !== true) {
+    return NextResponse.json({ error: "개인정보 수집·이용에 동의해 주세요." }, { status: 400 });
+  }
   if (!phone) {
     return NextResponse.json({ error: "필수 항목이 누락되었습니다." }, { status: 400 });
   }

@@ -5,6 +5,15 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { DETAILED_SERVICES } from "@/data/services";
 
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "서비스 | WIZ CNI",
+  description:
+    "영상제작, 모션그래픽, 편집, 라이브 중계, 공간 미디어까지. 기획부터 공간 연출까지 모든 제작·운영을 원스톱으로 제공합니다.",
+  path: "/services",
+});
+
 export default function ServicesPage() {
   return (
     <>
